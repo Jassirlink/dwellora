@@ -28,6 +28,7 @@ import com.dwellora.app.core.media.AssetImage
 import com.dwellora.app.core.media.rememberAssetBitmap
 import com.dwellora.app.feature.build.domain.*
 import com.dwellora.app.feature.design.domain.PlanRoom
+import io.github.zainkhalid91.motionicons.CheckboxIcon
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.util.Locale
@@ -95,7 +96,21 @@ fun BuildWorkspaceScreen(viewModel:BuildViewModel,onBack:()->Unit,onStudio:()->U
                             items(rows,key={it.id}){t->Surface(shape=RoundedCornerShape(18.dp)){
                                 Column(Modifier.padding(12.dp)){
                                     Row(verticalAlignment=Alignment.CenterVertically){
-                                        Checkbox(t.done,{viewModel.task(t.copy(done=it))},enabled=!state.busy)
+                                        IconToggleButton(
+                                            checked = t.done,
+                                            onCheckedChange = { viewModel.task(t.copy(done = it)) },
+                                            enabled = !state.busy,
+                                            colors = IconButtonDefaults.iconToggleButtonColors(
+                                                checkedContentColor = MaterialTheme.colorScheme.primary,
+                                            ),
+                                        ) {
+                                            DwelloraMotionIcon {
+                                                CheckboxIcon(
+                                                    checked = t.done,
+                                                    contentDescription = "Completion for ${t.title}",
+                                                )
+                                            }
+                                        }
                                         Column(Modifier.weight(1f)){
                                             Text(t.title,style=MaterialTheme.typography.titleMedium)
                                             Text("${roomName(t.roomId)} · ${t.category.label}",style=MaterialTheme.typography.bodySmall)

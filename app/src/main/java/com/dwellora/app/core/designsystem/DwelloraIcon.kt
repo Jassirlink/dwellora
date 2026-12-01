@@ -14,8 +14,23 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.LocalContentColor
+import io.github.zainkhalid91.motionicons.FreezeMotionIcons
+import io.github.zainkhalid91.motionicons.MotionIconStyle
+import io.github.zainkhalid91.motionicons.ProvideMotionIconStyle
 
 enum class Glyph { HOME, PLAN, EXPLORE, BUILD, SETTINGS, ADD, BACK, ARROW, CHECK, CLOSE, EDIT, DELETE, RESET, CUBE, SUN, MINUS }
+
+@Composable
+fun DwelloraMotionIcon(content: @Composable () -> Unit) {
+    val style = MotionIconStyle(color = LocalContentColor.current, strokeWidth = 1.7.dp)
+    ProvideMotionIconStyle(style) {
+        if (LocalMotion.current.reduced) {
+            FreezeMotionIcons(content)
+        } else {
+            content()
+        }
+    }
+}
 
 @Composable
 fun DwelloraIcon(glyph: Glyph, modifier: Modifier = Modifier, description: String? = null, tint: Color = LocalContentColor.current) {

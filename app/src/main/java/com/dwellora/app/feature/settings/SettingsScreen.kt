@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.dwellora.app.core.designsystem.*
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.core.app.NotificationManagerCompat
 import com.dwellora.app.BuildConfig
 import com.dwellora.app.feature.projects.domain.AreaUnit
+import io.github.zainkhalid91.motionicons.ThemeIcon
 
 @Composable
 fun SettingsScreen(preferences: UserPreferences, saving: Boolean, onTheme: (ThemeMode) -> Unit,
@@ -44,7 +46,17 @@ fun SettingsScreen(preferences: UserPreferences, saving: Boolean, onTheme: (Them
     }
     LazyColumn(Modifier.fillMaxSize().testTag("settings-list"), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
         item { Eyebrow("MADE TO FEEL LIKE YOU"); Text("Your preferences", style = MaterialTheme.typography.displayMedium) }
-        item { SectionTitle("Appearance") }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                DwelloraMotionIcon {
+                    ThemeIcon(
+                        dark = MaterialTheme.colorScheme.background.luminance() < 0.5f,
+                        contentDescription = null,
+                    )
+                }
+                SectionTitle("Appearance")
+            }
+        }
         item {
             Column(Modifier.selectableGroup()) {
                 ThemeMode.entries.forEach { mode ->

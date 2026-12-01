@@ -16,6 +16,7 @@ import com.dwellora.app.core.designsystem.*
 import com.dwellora.app.feature.build.domain.ConstructionRules
 import com.dwellora.app.feature.design.presentation.PlanPreview
 import com.dwellora.app.feature.build.presentation.paiseText
+import io.github.zainkhalid91.motionicons.TrashIcon
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,7 +33,11 @@ fun ProjectDetailScreen(viewModel:ProjectDetailViewModel,onBack:()->Unit,onEdit:
         navigationIcon={IconButton(onClick=onBack){DwelloraIcon(Glyph.BACK,description="Go back")}},
         actions={if(project!=null){
             IconButton(onClick={onEdit(project.id)},enabled=!state.deleting){DwelloraIcon(Glyph.EDIT,description="Edit project")}
-            IconButton(onClick={deleteSheet=true},enabled=!state.deleting){DwelloraIcon(Glyph.DELETE,description="Delete project")}
+            IconButton(onClick = { deleteSheet = true }, enabled = !state.deleting) {
+                DwelloraMotionIcon {
+                    TrashIcon(open = deleteSheet, contentDescription = "Delete project")
+                }
+            }
         }})}){padding->
         when{
             state.loading->Box(Modifier.padding(padding)){LoadingPanel()}
